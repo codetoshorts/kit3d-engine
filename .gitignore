@@ -1,0 +1,19 @@
+# secrets
+.env
+*.env
+!.env.example
+*_key.txt
+*secret*
+*.key
+*.pem
+# local stuff
+node_modules/
+.cache/
+.DS_Store
+*.log
+# renders, takes and bundles
+out/
+renders/
+review/
+voice/
+remotion-webpack-bundle-*/
