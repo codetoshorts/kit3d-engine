@@ -12,6 +12,8 @@ Then type `/kit3d-engine` and your idea in one line, for example:
 /kit3d-engine you miss your subway stop and the train keeps going into a station closed for 80 years
 ```
 
+**[Already installed? Here are the prompts from the video, to copy](prompts/).**
+
 Free skill + free guide. No course, no paid tier.
 
 ---
@@ -30,7 +32,7 @@ A Claude Code skill + a small engine that turns a one-line idea into a vertical 
 | File | What it is |
 |---|---|
 | [GUIDE.md](GUIDE.md) | free step-by-step guide |
-| [prompts/](prompts/) | the 5 prompts |
+| [**prompts/**](prompts/) | **the 5 prompts from the video, to copy** |
 | [SKILL.md](SKILL.md) | the Claude Code skill |
 | [examples/last-stop](examples/last-stop) | a 17-shot example (15.7 s) that renders out of the box: one of our shorts, rebuilt with the starter cast |
 | [src/kit3d](src/kit3d) | the engine: characters, poses, acting, cameras, painted sets |
