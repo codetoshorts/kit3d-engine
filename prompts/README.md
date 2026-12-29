@@ -17,13 +17,43 @@ shots with one line of narration each and stop at the storyboard.
 
 ## 2 · Voice first
 
-Makes the voice in one take and finds the time of every word. It shows the ElevenLabs credits first and waits for your yes.
+Copy this and paste it. Claude makes the voice and finds the second of every word. You only sign in to your ElevenLabs account and say yes to the price, which is paid with your credits. **No voice in your Short? Skip it.**
+
+```text
+Make the voice of my Short with ElevenLabs. The text is in
+script.txt.
+
+1. If there is already an audio file with that text in this folder, use
+   it and go to step 4.
+2. If ElevenLabs is not connected, connect it yourself with its official
+   MCP server, https://api.elevenlabs.io/v1/mcp, and tell me step by
+   step what to click to sign in to my account. If the session has to
+   restart, tell me. Never ask me for keys or passwords.
+3. Choose a voice that fits the text. Tell me which one it is, how many
+   credits it costs and whether my plan lets me use it on YouTube, and
+   wait for my yes. Make one single take, download it and save it in
+   this folder as voice.mp3. If you can't download it, tell me which
+   button to click.
+4. Claude Code can't listen to audio by itself, so install a free
+   speech-to-text tool that runs on this computer. Transcribe the audio,
+   use my text to fix any word it hears wrong, and save the start and
+   end of every word in timings.json, in the same format as
+   examples/last-stop/timings.json. Save the audio as voice/voice.wav
+   too.
+5. Show me the list of words with their seconds, and stop. From now on,
+   every shot and every caption must match it.
+```
+
+<details>
+<summary>The one from the video (it needs an ElevenLabs API key)</summary>
 
 ```text
 Read script.txt. Make ONE take with tools/voice.mjs (show me characters
 and remaining credits first and wait for my yes). Then run
 tools/timings.mjs and list the frame of every key word.
 ```
+
+</details>
 
 ## 3 · Hardest shot
 

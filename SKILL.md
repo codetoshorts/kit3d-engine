@@ -27,6 +27,7 @@ The two stops after that are part of the rules, not extra prompts: the storyboar
 3. **Nothing that spends credits without a yes.** `tools/voice.mjs` without `--yes` only shows characters and credits.
    Show that to the user, wait for an explicit yes in chat, then run it with `--yes`. One take at a time, max 2.
 4. **Never print, log or save the API key.** It comes only from `ELEVENLABS_API_KEY` (or `.env`). Never put it in a file you write.
+   No key? The user can connect ElevenLabs to Claude instead (official MCP server, https://api.elevenlabs.io/v1/mcp). Then make the take there, after a yes to the credits, and write `voice/voice.wav` and `timings.json` in the format of `examples/last-stop/timings.json`; `tools/voice.mjs` is not needed.
 5. **Stills are cheap, videos are not.** Test with `render.mjs still` / `views` and `--scale 0.5`; the final at scale 1.
 6. **Pure frames.** Every shot function poses the world from the frame number alone (no state carried between frames):
    Remotion renders frames in parallel and out of order.
