@@ -1,5 +1,7 @@
 # Free guide: vertical 3D cartoon shorts written in code (Claude + three.js + Remotion)
 
+**Just want to copy and paste? [Here are the 5 prompts](prompts/README.md).** This page is the long version.
+
 Commands assume the engine was cloned into `./kit3d-engine` and you run them from inside it. Your short lives in
 `shorts/<name>/`. Everything here is free except your Claude plan and the voice credits of your ElevenLabs plan
 (and a Remotion company license if your company has 4 or more people, see [THIRD_PARTY.md](THIRD_PARTY.md)).
@@ -32,7 +34,10 @@ Output: `STORY.md` and `script.txt` with one line per shot, written `N | text` (
 ## 3. Voice first
 
 Record the voice before animating anything. If you animate first, every change in word order means redoing the shots.
-Prompt: [`prompts/2_voice.md`](prompts/2_voice.md).
+**The easy way:** [copy this one block](prompts/README.md#2--voice-first) and Claude does the rest with ElevenLabs. It tells you the price and waits for your yes.
+
+<details>
+<summary>By hand, step by step</summary>
 
 1. Pick a voice in the ElevenLabs voice library and put its id in `voice.json` (copy `examples/last-stop/voice.json`).
    `speed` goes from 0.7 to 1.2.
@@ -40,6 +45,8 @@ Prompt: [`prompts/2_voice.md`](prompts/2_voice.md).
    Say yes, then `node tools/voice.mjs shorts/<name> --yes`. One take; a second only if the first is wrong.
 3. `node tools/timings.mjs shorts/<name>` turns the character timestamps into words: `timings.json` and `voice/voice.wav`,
    and prints every word with its **frame** (30 fps). The voice is used as it is: no silences cut or added.
+
+</details>
 
 ## 4. Claude directs
 
