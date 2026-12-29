@@ -1,22 +1,25 @@
-# kit3d-engine
+# Free skill to make 3D cartoon Shorts with Claude Code
 
-**Paste this into Claude Code, inside an empty folder:**
+## Start in 2 steps
 
-```
+**1. Install.** Open [Claude Code](https://claude.com/claude-code) in an empty folder and paste this:
+
+```text
 Install the free 3D shorts engine from https://github.com/codetoshorts/kit3d-engine: clone it into ./kit3d-engine, run ./kit3d-engine/install.sh, run node kit3d-engine/doctor.mjs, fix anything it reports, then tell me when /kit3d-engine is ready.
 ```
 
-Then type `/kit3d-engine` and your idea in one line, for example:
+**2. Make your Short.** Open **[the prompts from the video](prompts/)** and copy them one by one.
 
-```
+In a hurry? Type `/kit3d-engine` and your idea in one line, for example:
+
+```text
 /kit3d-engine you miss your subway stop and the train keeps going into a station closed for 80 years
 ```
 
-**[Already installed? Here are the prompts from the video, to copy](prompts/).**
+The skill is free. Claude Code needs a paid Claude plan or API credits, and the voice needs your own ElevenLabs account. It uses Remotion, which is free for one person and for companies with up to 3 employees; bigger companies need a paid license. Tested on Mac (Apple chip), not on Windows yet.
 
-Free skill + free guide. No course, no paid tier.
-
----
+<details>
+<summary><b>How it works</b></summary>
 
 A Claude Code skill + a small engine that turns a one-line idea into a vertical 3D cartoon short **written entirely in code**: flat cartoon characters with ink outlines and painted faces, built in 3D, inside painted sets — three.js inside [Remotion](https://www.remotion.dev), rendered frame by frame in headless Chrome. No 3D modelling program.
 
@@ -29,16 +32,10 @@ A Claude Code skill + a small engine that turns a one-line idea into a vertical 
 5. **Review** — contact sheets (one frame every N).
 6. **Measure, don't ask for "better"** — brightness and outline widths in numbers.
 
-| File | What it is |
-|---|---|
-| [GUIDE.md](GUIDE.md) | free step-by-step guide |
-| [**prompts/**](prompts/) | **the 5 prompts from the video, to copy** |
-| [SKILL.md](SKILL.md) | the Claude Code skill |
-| [examples/last-stop](examples/last-stop) | a 17-shot example (15.7 s) that renders out of the box: one of our shorts, rebuilt with the starter cast |
-| [src/kit3d](src/kit3d) | the engine: characters, poses, acting, cameras, painted sets |
-| [src/kit3d/classic/looks.ts](src/kit3d/classic/looks.ts) | a neutral starter cast to build your own characters |
+</details>
 
-## Requirements
+<details>
+<summary><b>What you need</b></summary>
 
 - [Node.js](https://nodejs.org) 18+ and npm. `node_modules` stays inside the folder (nothing global): ~285 MB after install, ~530 MB once the bundler cache fills after the first render.
 - Google Chrome (or Chromium). If none is installed, Remotion downloads its own Chrome Headless Shell (140 MB download, ~460 MB unpacked).
@@ -53,7 +50,10 @@ A Claude Code skill + a small engine that turns a one-line idea into a vertical 
 
 Tested on macOS (Apple Silicon, M5 Pro). Linux and Windows: not tested yet (`doctor.mjs` tells you if WebGL works).
 
-## Manual install
+</details>
+
+<details>
+<summary><b>Install it by hand</b></summary>
 
 ```bash
 git clone https://github.com/codetoshorts/kit3d-engine
@@ -62,7 +62,19 @@ node kit3d-engine/doctor.mjs         # checks Node, packages, ffmpeg, Chrome, We
 cd kit3d-engine && node render.mjs video LastStop out/last-stop.mp4   # the example
 ```
 
-## Layout
+</details>
+
+<details>
+<summary><b>What is inside</b></summary>
+
+| File | What it is |
+|---|---|
+| [GUIDE.md](GUIDE.md) | free step-by-step guide |
+| [**prompts/**](prompts/) | **the 5 prompts from the video, to copy** |
+| [SKILL.md](SKILL.md) | the Claude Code skill |
+| [examples/last-stop](examples/last-stop) | a 17-shot example (15.7 s) that renders out of the box: one of our shorts, rebuilt with the starter cast |
+| [src/kit3d](src/kit3d) | the engine: characters, poses, acting, cameras, painted sets |
+| [src/kit3d/classic/looks.ts](src/kit3d/classic/looks.ts) | a neutral starter cast to build your own characters |
 
 ```
 src/kit3d/          the engine (TypeScript): classic characters, poses, acting, cameras, toon light + ink, painted sets
@@ -73,5 +85,9 @@ doctor.mjs          machine check + timed test frame
 tools/              voice.mjs, credits.mjs, timings.mjs, sheet.mjs, measure.mjs, lock.mjs, chrome.mjs
 prompts/            the 5 prompts
 ```
+
+</details>
+
+Want more detail? [Step-by-step guide](GUIDE.md).
 
 License: MIT for our code (see [LICENSE](LICENSE)); the caption font (SIL OFL 1.1) and third-party software keep their own licenses ([THIRD_PARTY.md](THIRD_PARTY.md)).
